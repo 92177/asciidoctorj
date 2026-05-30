@@ -1,7 +1,6 @@
 = Command Line Interface
 :url-sdkman: https://sdkman.io
 :url-chocolatey: https://chocolatey.org
-:url-sdkman: https://sdkman.io
 
 There are three basic ways to make AsciidoctorJ available as a command line tool.
 
@@ -78,7 +77,7 @@ from the command line.
 .Linux and MacOS
 [source,shellscript]
 ----
- $ jbang run asciidoctorj@asciidoctor -b pdf README.adoc
+$ jbang run asciidoctorj@asciidoctor -b pdf README.adoc
 ----
 
 .Windows
