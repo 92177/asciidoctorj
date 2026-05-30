@@ -1,5 +1,6 @@
 package org.asciidoctor.it.springboot;
 
+import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,7 +24,7 @@ public class ConverterController {
 
 
     @PostMapping("/asciidoc")
-    public ConvertedResource convert(@RequestBody SourceContent content) {
+    public ConvertedResource convert(@Valid @RequestBody SourceContent content) {
         byte[] decodedContent = Base64.getDecoder().decode(content.getData());
         String converted = asciidoctorService.convert(new String(decodedContent));
 
