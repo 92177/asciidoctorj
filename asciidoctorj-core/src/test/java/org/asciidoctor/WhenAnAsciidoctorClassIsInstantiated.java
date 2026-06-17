@@ -363,6 +363,9 @@ public class WhenAnAsciidoctorClassIsInstantiated {
             ParserConfigurationException {
         DocumentBuilderFactory newInstance = DocumentBuilderFactory.newInstance();
         newInstance.setNamespaceAware(true);
+        newInstance.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+        newInstance.setFeature("http://xml.org/sax/features/external-general-entities", false);
+        newInstance.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
         org.w3c.dom.Document parse = newInstance.newDocumentBuilder().parse(inputStream);
         return parse;
     }
